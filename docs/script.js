@@ -98,6 +98,7 @@ document.querySelectorAll('[data-count]').forEach((element) => countObserver.obs
 
 const coverageVisual = document.querySelector('.coverage-visual');
 if (coverageVisual && !reduceMotion) {
+  const coverageSection = coverageVisual.closest('.coverage');
   const routes = coverageVisual.querySelectorAll('.coverage-route');
   const nodes = coverageVisual.querySelectorAll('.coverage-node');
   const packets = coverageVisual.querySelectorAll('animateMotion');
@@ -124,4 +125,9 @@ if (coverageVisual && !reduceMotion) {
     });
   }, { threshold: [0, .5] });
   coverageObserver.observe(coverageVisual);
+
+  const ambientObserver = new IntersectionObserver(([entry]) => {
+    coverageSection.classList.toggle('is-in-view', entry.isIntersecting);
+  });
+  ambientObserver.observe(coverageSection);
 }

@@ -134,8 +134,106 @@
 }
 
 .coverage {
-  background: radial-gradient(ellipse at 75% 50%, #123752 0%, #071f36 58%);
+  background: linear-gradient(118deg, #030e1b 0%, #0a253a 55%, #061421 100%);
   padding-block: clamp(65px, 5vw, 92px);
+  scroll-margin-top: 72px;
+}
+
+.coverage::before {
+  display: none;
+}
+
+.coverage-grid {
+  z-index: 1;
+}
+
+/* Light trails suggest motion across the region without competing with the map. */
+.coverage-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.coverage-beam,
+.coverage-trace {
+  position: absolute;
+  left: -65%;
+  transform: translate3d(0, 0, 0) rotate(-22deg);
+  transform-origin: center;
+  animation: coverage-background-flow 12s linear infinite;
+  animation-play-state: paused;
+}
+
+.coverage.is-in-view .coverage-beam,
+.coverage.is-in-view .coverage-trace {
+  animation-play-state: running;
+}
+
+.coverage-beam {
+  width: 112%;
+  height: clamp(130px, 18vw, 300px);
+  opacity: .7;
+  background: radial-gradient(ellipse at center, rgba(46, 111, 159, .29), transparent 72%);
+}
+
+.coverage-beam--blue {
+  top: 16%;
+  animation-duration: 17s;
+  animation-delay: -8s;
+}
+
+.coverage-beam--red {
+  top: 75%;
+  height: clamp(72px, 12vw, 180px);
+  background: radial-gradient(ellipse at center, rgba(191, 15, 24, .22), transparent 72%);
+  animation-duration: 15s;
+  animation-delay: -12s;
+}
+
+.coverage-trace {
+  width: 52%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 8%, rgba(109, 187, 235, .45) 70%, transparent);
+}
+
+.coverage-trace--one {
+  top: 22%;
+  animation-delay: -5s;
+}
+
+.coverage-trace--two {
+  top: 58%;
+  background: linear-gradient(90deg, transparent 8%, rgba(237, 24, 37, .58) 70%, transparent);
+  animation-duration: 9s;
+  animation-delay: -2s;
+}
+
+.coverage-trace--three {
+  top: 84%;
+  animation-duration: 15s;
+  animation-delay: -10s;
+}
+
+.coverage-trace--four {
+  top: 94%;
+  width: 38%;
+  animation-duration: 11s;
+  animation-delay: -4s;
+}
+
+@keyframes coverage-background-flow {
+  from { transform: translate3d(-35vw, 25vh, 0) rotate(-22deg); opacity: 0; }
+  18%, 74% { opacity: .72; }
+  to { transform: translate3d(170vw, -55vh, 0) rotate(-22deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverage-beam,
+  .coverage-trace {
+    animation: none !important;
+    opacity: 0;
+  }
 }
 
 .coverage-stats {

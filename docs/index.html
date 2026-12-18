@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=coverage-7">
+  <link rel="stylesheet" href="styles.css?v=coverage-8">
   <title>Don Miguel | Transporte y logística industrial</title>
 </head>
 <body>
@@ -58,6 +58,14 @@
     <section class="fleet" id="flota" aria-labelledby="fleet-title"><img class="fleet-bg" src="assets/flota.webp" alt="Flota de camiones Don Miguel en una planta industrial" loading="lazy"><div class="fleet-overlay"></div><div class="wrap fleet-content"><p class="section-kicker section-kicker--light"><span></span>Nuestra flota</p><h2 id="fleet-title">Equipados para llegar más lejos</h2><ul><li>Camiones de última generación</li><li>Equipos secos y refrigerados</li><li>Semirremolques y equipos especiales</li><li>Mantenimiento preventivo</li><li>Seguimiento satelital</li></ul></div></section>
 
     <section class="coverage section" id="alcance" aria-labelledby="coverage-title">
+      <div class="coverage-ambient" aria-hidden="true">
+        <span class="coverage-beam coverage-beam--blue"></span>
+        <span class="coverage-beam coverage-beam--red"></span>
+        <span class="coverage-trace coverage-trace--one"></span>
+        <span class="coverage-trace coverage-trace--two"></span>
+        <span class="coverage-trace coverage-trace--three"></span>
+        <span class="coverage-trace coverage-trace--four"></span>
+      </div>
       <div class="wrap coverage-grid">
         <div class="coverage-copy">
           <p class="section-kicker section-kicker--light"><span></span>Alcance</p>
@@ -76,13 +84,10 @@
           <button class="button button--primary js-open-quote" type="button">Cotizá tu operación</button>
         </div>
         <figure class="coverage-visual">
-          <svg class="coverage-map" viewBox="0 0 600 700" role="img" aria-labelledby="coverage-map-title coverage-map-description">
+          <svg class="coverage-map" viewBox="0 -48 600 748" role="img" aria-labelledby="coverage-map-title coverage-map-description">
             <title id="coverage-map-title">Red de alcance logístico nacional e internacional</title>
             <desc id="coverage-map-description">Visualización ilustrativa de la cobertura en las 23 provincias, más de 350 destinos y conexiones internacionales.</desc>
             <defs>
-              <pattern id="coverage-grid-pattern" width="36" height="36" patternUnits="userSpaceOnUse">
-                <path d="M36 0H0V36" fill="none" stroke="#6c96b2" stroke-opacity=".12" stroke-width=".7"/>
-              </pattern>
               <pattern id="coverage-destinations" width="12" height="12" patternUnits="userSpaceOnUse">
                 <circle cx="3" cy="3" r="1.5" fill="#b2d8ee" opacity=".68"/>
                 <circle cx="9" cy="9" r="1" fill="#ed1825" opacity=".85"/>
@@ -101,11 +106,6 @@
                 <stop offset="1" stop-color="#ed1825" stop-opacity="0"/>
               </radialGradient>
             </defs>
-            <rect x="0" y="0" width="600" height="700" fill="url(#coverage-grid-pattern)"/>
-            <g class="coverage-orbits" fill="none" stroke="#6595b3" stroke-opacity=".21" stroke-width="1">
-              <circle cx="294" cy="305" r="184"/>
-              <circle cx="294" cy="305" r="238" stroke-dasharray="3 8"/>
-            </g>
             <image class="coverage-map-base" href="assets/argentina-provincias.svg" x="156" y="20" width="278" height="649"/>
             <g class="coverage-map-dots" mask="url(#coverage-map-mask)">
               <rect x="0" y="0" width="600" height="700" fill="url(#coverage-destinations)"/>
@@ -119,9 +119,9 @@
               <path class="coverage-route" d="M185 315 Q222 295 274 260 T335 258"/>
               <path class="coverage-route" d="M208 394 Q256 365 304 350"/>
               <path class="coverage-route" d="M232 447 Q202 478 184 497 Q198 547 207 531"/>
-              <path class="coverage-route coverage-route--international" d="M304 350 Q424 281 559 193"/>
-              <path class="coverage-route coverage-route--international" d="M228 74 Q131 38 55 113"/>
-              <path class="coverage-route coverage-route--international" d="M232 447 Q136 390 41 461"/>
+              <path class="coverage-route coverage-route--international" d="M228 74 Q238 26 272 -22"/>
+              <path class="coverage-route coverage-route--international" d="M309 126 Q337 64 378 -8"/>
+              <path class="coverage-route coverage-route--international" d="M424 111 Q476 55 528 12"/>
             </g>
             <g class="coverage-nodes" aria-hidden="true">
               <circle class="coverage-node" cx="228" cy="74" r="4"/>
@@ -143,9 +143,9 @@
               <circle class="coverage-node" cx="207" cy="531" r="4"/>
               <circle class="coverage-node" cx="196" cy="574" r="3"/>
               <circle class="coverage-node" cx="240" cy="655" r="4"/>
-              <circle class="coverage-node coverage-node--external" cx="55" cy="113" r="5"/>
-              <circle class="coverage-node coverage-node--external" cx="559" cy="193" r="5"/>
-              <circle class="coverage-node coverage-node--external" cx="41" cy="461" r="5"/>
+              <circle class="coverage-node coverage-node--external" cx="272" cy="-22" r="5"/>
+              <circle class="coverage-node coverage-node--external" cx="378" cy="-8" r="5"/>
+              <circle class="coverage-node coverage-node--external" cx="528" cy="12" r="5"/>
             </g>
             <g class="coverage-hubs" aria-hidden="true">
               <circle cx="250" cy="176" r="24" fill="url(#coverage-halo)"/>
@@ -158,11 +158,11 @@
             <g class="coverage-packets" aria-hidden="true">
               <circle class="coverage-packet" r="4"><animateMotion begin="indefinite" dur="3s" repeatCount="2" fill="freeze" path="M228 74 Q244 118 250 176 T274 260 Q282 308 304 350 Q258 390 232 447 T207 531 Q193 580 208 620 Q218 641 240 655"/></circle>
               <circle class="coverage-packet" r="3.6"><animateMotion begin="indefinite" dur="2.8s" repeatCount="2" fill="freeze" path="M250 176 Q313 184 365 168 Q389 146 424 111"/></circle>
-              <circle class="coverage-packet" r="4"><animateMotion begin="indefinite" dur="2.6s" repeatCount="2" fill="freeze" path="M304 350 Q424 281 559 193"/></circle>
-              <circle class="coverage-packet" r="3.5"><animateMotion begin="indefinite" dur="2.4s" repeatCount="2" fill="freeze" path="M232 447 Q136 390 41 461"/></circle>
+              <circle class="coverage-packet" r="4"><animateMotion begin="indefinite" dur="2.6s" repeatCount="2" fill="freeze" path="M424 111 Q476 55 528 12"/></circle>
+              <circle class="coverage-packet" r="3.5"><animateMotion begin="indefinite" dur="2.4s" repeatCount="2" fill="freeze" path="M309 126 Q337 64 378 -8"/></circle>
             </g>
-            <g class="coverage-label" transform="translate(385 205)">
-              <path d="M0 0H174" stroke="#ed1825" stroke-width="2"/>
+            <g class="coverage-label" transform="translate(412 150)">
+              <path d="M0 0H160" stroke="#ed1825" stroke-width="2"/>
               <text y="20">ALCANCE</text>
               <text y="38">INTERNACIONAL</text>
             </g>
@@ -180,6 +180,6 @@
   <a class="whatsapp-float" href="https://wa.me/5491152506296?text=Hola%20Don%20Miguel%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noreferrer" aria-label="Escribir a Don Miguel por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3A12.8 12.8 0 0 0 5.2 22.6L3.5 29l6.56-1.72A12.8 12.8 0 1 0 16.04 3Zm0 2.55a10.23 10.23 0 1 1-5.2 19.04l-.46-.28-3.9 1.02 1.04-3.78-.3-.48A10.23 10.23 0 0 1 16.04 5.55Zm-3.08 4.97c-.2 0-.52.08-.8.4-.27.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.35 5.2 4.55 2.58 1 3.1.8 3.65.75.56-.05 1.8-.73 2.06-1.44.25-.7.25-1.32.18-1.44-.08-.13-.28-.2-.58-.35-.3-.15-1.8-.9-2.08-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.96 1.18-.17.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.6.14-.13.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.67-1.63-.93-2.23-.24-.58-.49-.5-.68-.51Z"/></svg><span>WhatsApp</span></a>
 
   <dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-title"><button class="dialog-close" type="button" aria-label="Cerrar formulario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="dialog-intro"><p>Contacto comercial</p><h2 id="quote-title">Solicitá una cotización</h2><p>Completá los datos de la carga. Al enviar, abriremos WhatsApp con la consulta preparada para que puedas revisarla.</p></div><form id="quote-form"><div class="field-row"><label>Nombre y apellido<input name="nombre" autocomplete="name" required></label><label>Empresa<input name="empresa" autocomplete="organization" required></label></div><div class="field-row"><label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required></label><label>Correo electrónico<input name="email" type="email" autocomplete="email" required></label></div><div class="field-row"><label>Origen<input name="origen" required></label><label>Destino<input name="destino" required></label></div><label>Detalle de la carga<textarea name="carga" rows="4" required></textarea></label><p class="form-status" id="form-status" aria-live="polite"></p><button class="button button--primary" type="submit">Enviar por WhatsApp</button></form></dialog>
-  <script src="script.js?v=coverage-6"></script>
+  <script src="script.js?v=coverage-8"></script>
 </body>
 </html>
