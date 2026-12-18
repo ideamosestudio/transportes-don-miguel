@@ -118,27 +118,45 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 }, { threshold: .22 });
 document.querySelectorAll('.photo-develops').forEach((element) => revealObserver.observe(element));
 
-const countObserver = new IntersectionObserver((entries, observer) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    const target = Number(entry.target.dataset.count);
-    if (reduceMotion) {
-      entry.target.textContent = target;
-    } else {
-      const duration = Number(entry.target.dataset.countDuration) || 900;
-      const start = performance.now();
-      const tick = (now) => {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        entry.target.textContent = Math.round(target * eased);
-        if (progress < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
+function animateCount(element) {
+  const target = Number(element.dataset.count);
+  const duration = target <= 24 ? 1200 : target <= 100 ? 1500 : 2000;
+  const interval = duration / (target - 1);
+  const start = performance.now();
+  let value = 1;
+
+  function tick() {
+    value += 1;
+    element.textContent = value;
+    if (value < target) {
+      const nextTick = start + value * interval;
+      window.setTimeout(tick, Math.max(0, nextTick - performance.now()));
     }
-    observer.unobserve(entry.target);
+  }
+
+  if (target > 1) window.setTimeout(tick, interval);
+}
+
+if (!reduceMotion) {
+  const countObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.intersectionRatio < .6) return;
+      const counter = entry.target;
+      observer.unobserve(counter);
+      const entrance = counter.closest('.benefit')?.getAnimations()[0];
+      if (entrance) {
+        entrance.finished.then(() => animateCount(counter), () => animateCount(counter));
+      } else {
+        animateCount(counter);
+      }
+    });
+  }, { threshold: .6 });
+
+  document.querySelectorAll('[data-count]').forEach((element) => {
+    element.textContent = '1';
+    countObserver.observe(element);
   });
-}, { threshold: .7 });
-document.querySelectorAll('[data-count]').forEach((element) => countObserver.observe(element));
+}
 
 const footer = document.querySelector('.site-footer');
 const footerInner = footer.querySelector('.footer-inner');
