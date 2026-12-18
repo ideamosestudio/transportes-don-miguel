@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=footer-reveal-20">
+  <link rel="stylesheet" href="styles.css?v=smooth-tabs-21">
   <title>Don Miguel | Transporte y logística industrial</title>
 </head>
 <body>
@@ -21,7 +21,7 @@
   <header class="site-header" id="header">
     <div class="nav-wrap">
       <a class="brand" href="#inicio" aria-label="Don Miguel, inicio"><img src="assets/logo-don-miguel-white.png" width="2048" height="734" alt="Don Miguel, transporte y logística"></a>
-      <nav class="main-nav" aria-label="Navegación principal"><a class="is-active" href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#flota">Nuestra flota</a><a href="#contacto">Contacto</a></nav>
+      <nav class="main-nav" aria-label="Navegación principal"><a class="is-active" href="#inicio" aria-current="location">Inicio</a><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#flota">Nuestra flota</a><a href="#contacto">Contacto</a><span class="nav-indicator" aria-hidden="true"></span></nav>
       <button class="button button--primary nav-cta js-open-quote" type="button">Solicitar presupuesto</button>
     </div>
   </header>
@@ -206,7 +206,22 @@
       </div>
     </section>
 
-    <section class="fleet" id="flota" aria-labelledby="fleet-title"><img class="fleet-bg" src="assets/flota.webp" alt="Flota de camiones Don Miguel en una planta industrial" loading="lazy"><div class="fleet-overlay"></div><div class="wrap fleet-content"><p class="section-kicker section-kicker--light"><span></span>Nuestra flota</p><h2 id="fleet-title">Equipados para llegar más lejos</h2><ul><li>Camiones de última generación</li><li>Equipos secos y refrigerados</li><li>Semirremolques y equipos especiales</li><li>Mantenimiento preventivo</li><li>Seguimiento satelital</li></ul><button class="button button--primary js-open-quote" type="button">Cotizá tu transporte</button></div></section>
+    <section class="fleet" id="flota" aria-labelledby="fleet-title">
+      <img class="fleet-bg" src="assets/flota.webp" alt="Flota de camiones Don Miguel en una planta industrial" loading="lazy">
+      <div class="fleet-overlay"></div>
+      <div class="wrap fleet-content">
+        <p class="section-kicker section-kicker--light"><span></span>Nuestra flota</p>
+        <h2 id="fleet-title">Equipados para llegar más lejos</h2>
+        <ul>
+          <li><svg class="fleet-icon" viewBox="0 0 36 36" aria-hidden="true"><g class="fleet-icon-truck"><path d="M3 8h20v17H3zM23 14h6l4 5v6H23M26 15v5h7M3 21H1"/><circle cx="9" cy="27" r="3.5"/><circle cx="28" cy="27" r="3.5"/></g><g class="fleet-icon-accent fleet-icon-speed"><path d="M1 13h5M1 17h3"/></g></svg><span>Camiones de última generación</span></li>
+          <li><svg class="fleet-icon" viewBox="0 0 36 36" aria-hidden="true"><rect x="2.5" y="6" width="31" height="24" rx="2"/><path d="M5 10h26M6 26h24"/><g class="fleet-icon-accent fleet-icon-snow"><path d="M18 11v14M12 14.5l12 7M12 21.5l12-7M15.5 12.5l2.5 2 2.5-2M15.5 23.5l2.5-2 2.5 2"/></g></svg><span>Equipos secos y refrigerados</span></li>
+          <li><svg class="fleet-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 10h31v14H2zM2 24h32M6 16h23M7 10v14m21-14v14M33 24v3h2"/><g class="fleet-icon-accent fleet-icon-wheels"><circle cx="9" cy="28" r="3.5"/><circle cx="18" cy="28" r="3.5"/><circle cx="27" cy="28" r="3.5"/><path d="M9 26v4m9-4v4m9-4v4"/></g></svg><span>Semirremolques y equipos especiales</span></li>
+          <li><svg class="fleet-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 30 8v10c0 7-5 12-12 15-7-3-12-8-12-15V8z"/><g class="fleet-icon-accent fleet-icon-wrench"><path d="M23 11a5 5 0 0 0-6.5 6.5l-6 6 2 2 6-6A5 5 0 0 0 25 13l-3 3-3-3z"/></g></svg><span>Mantenimiento preventivo</span></li>
+          <li><svg class="fleet-icon" viewBox="0 0 36 36" aria-hidden="true"><g transform="rotate(-40 18 19)"><rect x="14" y="12" width="8" height="14" rx="2"/><path d="M3 15h8v8H3zM25 15h8v8h-8zM11 19h3m8 0h3M18 12V8"/></g><g class="fleet-icon-accent fleet-icon-signal"><path d="M19 5a12 12 0 0 1 12 12M21 1a16 16 0 0 1 14 14"/></g></svg><span>Seguimiento satelital</span></li>
+        </ul>
+        <div class="fleet-actions"><button class="button button--primary js-open-quote" type="button">Cotizá tu transporte</button><a class="button button--outline" href="https://wa.me/5491152506296?text=Hola%20Don%20Miguel%2C%20quiero%20consultar%20por%20sus%20servicios%20de%20transporte." target="_blank" rel="noreferrer">Contactanos hoy</a></div>
+      </div>
+    </section>
 
     <section class="about section ambient-section" id="nosotros" aria-labelledby="about-title">
       <div class="section-ambient" aria-hidden="true">
@@ -269,6 +284,6 @@
   <a class="whatsapp-float" href="https://wa.me/5491152506296?text=Hola%20Don%20Miguel%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noreferrer" aria-label="Escribir a Don Miguel por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3A12.8 12.8 0 0 0 5.2 22.6L3.5 29l6.56-1.72A12.8 12.8 0 1 0 16.04 3Zm0 2.55a10.23 10.23 0 1 1-5.2 19.04l-.46-.28-3.9 1.02 1.04-3.78-.3-.48A10.23 10.23 0 0 1 16.04 5.55Zm-3.08 4.97c-.2 0-.52.08-.8.4-.27.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.35 5.2 4.55 2.58 1 3.1.8 3.65.75.56-.05 1.8-.73 2.06-1.44.25-.7.25-1.32.18-1.44-.08-.13-.28-.2-.58-.35-.3-.15-1.8-.9-2.08-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.96 1.18-.17.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.6.14-.13.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.67-1.63-.93-2.23-.24-.58-.49-.5-.68-.51Z"/></svg><span>WhatsApp</span></a>
 
   <dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-title"><button class="dialog-close" type="button" aria-label="Cerrar formulario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="dialog-intro"><p>Contacto comercial</p><h2 id="quote-title">Solicitá una cotización</h2><p>Completá los datos de la carga. Al enviar, abriremos WhatsApp con la consulta preparada para que puedas revisarla.</p></div><form id="quote-form"><div class="field-row"><label>Nombre y apellido<input name="nombre" autocomplete="name" required></label><label>Empresa<input name="empresa" autocomplete="organization" required></label></div><div class="field-row"><label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required></label><label>Correo electrónico<input name="email" type="email" autocomplete="email" required></label></div><div class="field-row"><label>Origen<input name="origen" required></label><label>Destino<input name="destino" required></label></div><label>Detalle de la carga<textarea name="carga" rows="4" required></textarea></label><p class="form-status" id="form-status" aria-live="polite"></p><button class="button button--primary" type="submit">Enviar por WhatsApp</button></form></dialog>
-  <script src="script.js?v=footer-reveal-20"></script>
+  <script src="script.js?v=smooth-tabs-21"></script>
 </body>
 </html>
