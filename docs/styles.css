@@ -844,6 +844,10 @@
   min-height: calc(760px + var(--fleet-bottom-spacing));
 }
 
+.fleet-overlay {
+  background: linear-gradient(90deg, rgba(3,18,32,.54), rgba(3,18,32,.36) 42%, rgba(3,18,32,.08) 67%, transparent);
+}
+
 @media (min-width: 1181px) {
   .fleet { --fleet-bottom-spacing: calc(20px / .9); }
 }
