@@ -125,7 +125,9 @@
 }
 
 .coverage-grid {
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  width: min(940px, var(--wrap));
+  grid-template-columns: minmax(0, 440px) minmax(0, 456px);
+  gap: clamp(24px, 3vw, 44px);
 }
 
 .coverage-copy {
@@ -235,7 +237,7 @@
 
 .coverage-visual {
   width: 100%;
-  max-width: 570px;
+  max-width: 456px;
   margin: 0 auto;
   position: relative;
   perspective: 1000px;
