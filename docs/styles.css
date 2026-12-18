@@ -30,8 +30,8 @@
 .dialog-intro h2 {
   font-kerning: normal;
   font-synthesis: none;
-  letter-spacing: .018em;
-  line-height: 1.08;
+  letter-spacing: -.004em;
+  line-height: .98;
   padding-block: .035em;
   padding-inline: .035em .06em;
   overflow-wrap: break-word;
