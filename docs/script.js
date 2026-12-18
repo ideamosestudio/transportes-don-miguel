@@ -11,22 +11,10 @@ const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
 
-const navigation = header.querySelector('.main-nav');
-const navLinks = Array.from(navigation.querySelectorAll('a'));
-const navIndicator = navigation.querySelector('.nav-indicator');
+const navLinks = Array.from(header.querySelectorAll('.main-nav a'));
 const navSections = Array.from(document.querySelectorAll('main > section[id]'));
 let activeNavLink = navLinks[0];
-let previewNavLink = null;
 let navFrame = 0;
-
-function positionNavIndicator() {
-  if (!navigation.clientWidth) return;
-  const link = previewNavLink || activeNavLink;
-  const inset = 12;
-  navIndicator.style.width = `${link.offsetWidth + inset * 2}px`;
-  navIndicator.style.transform = `translate3d(${link.offsetLeft - inset}px, -50%, 0)`;
-  navigation.classList.add('has-indicator');
-}
 
 function updateActiveNavigation() {
   navFrame = 0;
@@ -43,41 +31,12 @@ function updateActiveNavigation() {
     activeNavLink = selectedLink;
     activeNavLink.classList.add('is-active');
     activeNavLink.setAttribute('aria-current', 'location');
-    if (navigation.scrollWidth > navigation.clientWidth && !previewNavLink) {
-      navigation.scrollTo({
-        left: activeNavLink.offsetLeft + activeNavLink.offsetWidth / 2 - navigation.clientWidth / 2,
-        behavior: reduceMotion ? 'instant' : 'smooth'
-      });
-    }
   }
-  positionNavIndicator();
 }
 
-navLinks.forEach((link) => {
-  link.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'touch' || !window.matchMedia('(min-width: 821px) and (hover: hover) and (pointer: fine)').matches) return;
-    previewNavLink = link;
-    positionNavIndicator();
-  });
-  link.addEventListener('focus', () => {
-    if (!link.matches(':focus-visible')) return;
-    previewNavLink = link;
-    positionNavIndicator();
-  });
-  link.addEventListener('blur', () => {
-    previewNavLink = null;
-    positionNavIndicator();
-  });
-});
-navigation.addEventListener('pointerleave', () => {
-  previewNavLink = null;
-  positionNavIndicator();
-});
 window.addEventListener('scroll', () => {
   if (!navFrame) navFrame = requestAnimationFrame(updateActiveNavigation);
 }, { passive: true });
-new ResizeObserver(positionNavIndicator).observe(navigation);
-document.fonts.ready.then(positionNavIndicator);
 updateActiveNavigation();
 
 if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
