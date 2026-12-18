@@ -96,6 +96,15 @@ const countObserver = new IntersectionObserver((entries, observer) => {
 }, { threshold: .7 });
 document.querySelectorAll('[data-count]').forEach((element) => countObserver.observe(element));
 
+if (!reduceMotion) {
+  const ambientObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+    });
+  });
+  document.querySelectorAll('.ambient-section').forEach((section) => ambientObserver.observe(section));
+}
+
 const coverageVisual = document.querySelector('.coverage-visual');
 if (coverageVisual && !reduceMotion) {
   const coverageSection = coverageVisual.closest('.coverage');
@@ -129,11 +138,6 @@ if (coverageVisual && !reduceMotion) {
     });
   }, { threshold: [0, .25] });
   coverageObserver.observe(coverageVisual);
-
-  const ambientObserver = new IntersectionObserver(([entry]) => {
-    coverageSection.classList.toggle('is-in-view', entry.isIntersecting);
-  });
-  ambientObserver.observe(coverageSection);
 
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     coverageSection.addEventListener('pointermove', (event) => {

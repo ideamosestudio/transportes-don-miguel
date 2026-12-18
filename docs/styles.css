@@ -190,7 +190,6 @@
 }
 
 .coverage {
-  background: linear-gradient(118deg, #030e1b 0%, #0a253a 55%, #061421 100%);
   padding-block: clamp(65px, 5vw, 92px);
   scroll-margin-top: 72px;
 }
@@ -199,39 +198,48 @@
   display: none;
 }
 
-.coverage-grid {
+.ambient-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(118deg, #030e1b 0%, #0a253a 55%, #061421 100%);
+}
+
+.coverage-grid,
+.about-grid {
+  position: relative;
   z-index: 1;
 }
 
-/* Soft drifting light behind the interactive map. */
-.coverage-ambient {
+/* Shared soft drifting light behind the section content. */
+.section-ambient {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
 
-.coverage-beam {
+.section-beam {
   position: absolute;
   width: 100%;
   height: 85%;
   left: -15%;
-  animation: coverage-background-flow 12s ease-in-out infinite alternate;
+  animation: section-background-flow 12s ease-in-out infinite alternate;
   animation-play-state: paused;
 }
 
-.coverage.is-in-view .coverage-beam {
+.ambient-section.is-in-view .section-beam {
   animation-play-state: running;
 }
 
-.coverage-beam--blue {
+.section-beam--blue {
   top: -20%;
   background: radial-gradient(ellipse at center, rgba(47, 119, 174, .36), transparent 69%);
   animation-duration: 13s;
   animation-delay: -5s;
 }
 
-.coverage-beam--red {
+.section-beam--red {
   top: 40%;
   left: 30%;
   background: radial-gradient(ellipse at center, rgba(191, 15, 24, .21), transparent 68%);
@@ -239,13 +247,13 @@
   animation-delay: -4s;
 }
 
-@keyframes coverage-background-flow {
+@keyframes section-background-flow {
   from { transform: translate3d(-12%, -8%, 0) scale(.92); opacity: .57; }
   to { transform: translate3d(28%, 12%, 0) scale(1.18); opacity: .92; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .coverage-beam {
+  .section-beam {
     animation: none !important;
     opacity: .5;
   }
