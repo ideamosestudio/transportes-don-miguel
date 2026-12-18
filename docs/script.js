@@ -112,6 +112,51 @@ const countObserver = new IntersectionObserver((entries, observer) => {
 }, { threshold: .7 });
 document.querySelectorAll('[data-count]').forEach((element) => countObserver.observe(element));
 
+const footer = document.querySelector('.site-footer');
+const footerInner = footer.querySelector('.footer-inner');
+const mainContent = document.querySelector('main');
+const footerMedia = window.matchMedia('(min-width: 821px) and (prefers-reduced-motion: no-preference)');
+let footerFrame = 0;
+
+function updateFooterReveal() {
+  footerFrame = 0;
+  if (!document.body.classList.contains('has-sticky-footer')) return;
+  const footerHeight = footer.getBoundingClientRect().height;
+  const visibleHeight = window.innerHeight - mainContent.getBoundingClientRect().bottom;
+  const progress = Math.max(0, Math.min(1, visibleHeight / footerHeight));
+  footerInner.style.transform = `translateY(${(1 - progress) * 26}px) scale(${.96 + progress * .04})`;
+  footerInner.style.opacity = .65 + progress * .35;
+}
+
+function syncFooterReveal() {
+  const fits = footer.getBoundingClientRect().height < window.innerHeight - header.getBoundingClientRect().height;
+  const enabled = footerMedia.matches && fits;
+  document.body.classList.toggle('has-sticky-footer', enabled);
+  if (enabled) {
+    updateFooterReveal();
+  } else {
+    footerInner.style.removeProperty('transform');
+    footerInner.style.removeProperty('opacity');
+  }
+}
+
+window.addEventListener('scroll', () => {
+  if (document.body.classList.contains('has-sticky-footer') && !footerFrame) {
+    footerFrame = requestAnimationFrame(updateFooterReveal);
+  }
+}, { passive: true });
+window.addEventListener('resize', syncFooterReveal);
+footerMedia.addEventListener('change', syncFooterReveal);
+new ResizeObserver(syncFooterReveal).observe(footer);
+
+footer.addEventListener('focusin', () => {
+  if (document.body.classList.contains('has-sticky-footer') &&
+    mainContent.getBoundingClientRect().bottom > footer.getBoundingClientRect().top) {
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+  }
+});
+syncFooterReveal();
+
 if (!reduceMotion) {
   const ambientObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
