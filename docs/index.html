@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=header-11">
+  <link rel="stylesheet" href="styles.css?v=coverage-12">
   <title>Don Miguel | Transporte y logística industrial</title>
 </head>
 <body>
@@ -30,14 +30,13 @@
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <img class="hero-bg" src="assets/back-001.jpg" width="1920" height="1080" alt="Camión de Don Miguel frente a la planta logística al atardecer" fetchpriority="high">
       <div class="hero-overlay"></div>
-      <div class="wrap hero-content" data-enter>
+      <div class="wrap hero-content">
         <p class="eyebrow"><span></span><strong>Transporte y logística</strong> desde 1953</p>
-        <h1 id="hero-title">Soluciones en<br>transporte</h1>
+        <h1 id="hero-title"><span class="hero-title-line">Soluciones en</span> <span class="hero-title-line">transporte</span></h1>
         <p class="hero-lead">Experiencia, flota propia y tecnología para mover cada carga<br class="hero-lead-break"> con seguridad, precisión y alcance nacional.</p>
         <div class="hero-actions"><a class="button button--primary" href="#servicios">Nuestros servicios <span aria-hidden="true">→</span></a><a class="button button--outline" href="#nosotros">Conocé la empresa</a></div>
       </div>
       <div class="hero-benefits" aria-label="Fortalezas de Don Miguel"><div class="wrap benefits-grid"><div class="benefit"><span class="benefit-icon">70+</span><strong>Años de<br>experiencia</strong></div><div class="benefit"><span class="benefit-icon">23</span><strong>Cobertura<br>nacional</strong></div><div class="benefit"><span class="benefit-icon">FM</span><strong>Flota<br>propia</strong></div><div class="benefit"><span class="benefit-icon benefit-temperature">0<span class="benefit-degree">°</span></span><strong>Cadena<br>de frío</strong></div><div class="benefit"><span class="benefit-icon">24/7</span><strong>Soluciones<br>a medida</strong></div></div></div>
-      <span class="hero-curve" aria-hidden="true"></span>
     </section>
 
     <section class="coverage section" id="alcance" aria-labelledby="coverage-title">
@@ -65,14 +64,14 @@
         <figure class="coverage-visual">
           <svg class="coverage-map" viewBox="120 -48 480 748" role="img" aria-labelledby="coverage-map-title coverage-map-description">
             <title id="coverage-map-title">Red de alcance logístico nacional e internacional</title>
-            <desc id="coverage-map-description">Visualización ilustrativa de la cobertura en las 23 provincias, más de 350 destinos y conexiones internacionales.</desc>
+            <desc id="coverage-map-description">Red ilustrativa de ida y vuelta entre CABA y las 23 capitales provinciales, con límites y ubicaciones de Georef e IGN, y conexiones internacionales.</desc>
             <defs>
               <pattern id="coverage-destinations" width="12" height="12" patternUnits="userSpaceOnUse">
                 <circle cx="3" cy="3" r="1.5" fill="#b2d8ee" opacity=".68"/>
                 <circle cx="9" cy="9" r="1" fill="#ed1825" opacity=".85"/>
               </pattern>
               <mask id="coverage-map-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="700" style="mask-type:alpha">
-                <image href="assets/argentina-provincias.svg" x="156" y="20" width="278" height="649"/>
+                <image href="assets/argentina-georef.svg" x="120" y="-48" width="480" height="748"/>
               </mask>
               <linearGradient id="coverage-scan" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#b2d8ee" stop-opacity="0"/>
@@ -85,69 +84,112 @@
                 <stop offset="1" stop-color="#ed1825" stop-opacity="0"/>
               </radialGradient>
             </defs>
-            <image class="coverage-map-base" href="assets/argentina-provincias.svg" x="156" y="20" width="278" height="649"/>
+            <image class="coverage-map-base" href="assets/argentina-georef.svg" x="120" y="-48" width="480" height="748"/>
             <g class="coverage-map-dots" mask="url(#coverage-map-mask)">
               <rect x="0" y="0" width="600" height="700" fill="url(#coverage-destinations)"/>
               <rect class="coverage-sweep" x="0" y="0" width="600" height="88" fill="url(#coverage-scan)"/>
             </g>
             <g class="coverage-routes" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path class="coverage-route" d="M228 74 Q244 118 250 176 T274 260 Q282 308 304 350 Q258 390 232 447 T207 531 Q193 580 208 620 Q218 641 240 655"/>
-              <path class="coverage-route" d="M309 126 Q288 157 250 176 T212 231 Q212 272 185 315 Q206 359 208 394 Q236 413 232 447"/>
-              <path class="coverage-route" d="M250 176 Q313 184 365 168 Q389 146 424 111"/>
-              <path class="coverage-route" d="M304 350 Q340 315 335 258 T365 168"/>
-              <path class="coverage-route" d="M185 315 Q222 295 274 260 T335 258"/>
-              <path class="coverage-route" d="M208 394 Q256 365 304 350"/>
-              <path class="coverage-route" d="M232 447 Q202 478 184 497 Q198 547 207 531"/>
-              <path class="coverage-route coverage-route--international" d="M228 74 Q238 26 272 -22"/>
-              <path class="coverage-route coverage-route--international" d="M309 126 Q337 64 378 -8"/>
-              <path class="coverage-route coverage-route--international" d="M424 111 Q476 55 528 12"/>
-            </g>
-            <g class="coverage-nodes" aria-hidden="true">
-              <circle class="coverage-node" cx="228" cy="74" r="4"/>
-              <circle class="coverage-node" cx="250" cy="113" r="3"/>
-              <circle class="coverage-node" cx="309" cy="126" r="4"/>
-              <circle class="coverage-node" cx="250" cy="176" r="4"/>
-              <circle class="coverage-node" cx="365" cy="168" r="4"/>
-              <circle class="coverage-node" cx="424" cy="111" r="3"/>
-              <circle class="coverage-node" cx="212" cy="231" r="3"/>
-              <circle class="coverage-node" cx="274" cy="260" r="4"/>
-              <circle class="coverage-node" cx="335" cy="258" r="4"/>
-              <circle class="coverage-node" cx="185" cy="315" r="4"/>
-              <circle class="coverage-node" cx="228" cy="310" r="3"/>
-              <circle class="coverage-node" cx="304" cy="350" r="5"/>
-              <circle class="coverage-node" cx="208" cy="394" r="4"/>
-              <circle class="coverage-node" cx="255" cy="389" r="3"/>
-              <circle class="coverage-node" cx="232" cy="447" r="4"/>
-              <circle class="coverage-node" cx="184" cy="497" r="3"/>
-              <circle class="coverage-node" cx="207" cy="531" r="4"/>
-              <circle class="coverage-node" cx="196" cy="574" r="3"/>
-              <circle class="coverage-node" cx="240" cy="655" r="4"/>
-              <circle class="coverage-node coverage-node--external" cx="272" cy="-22" r="5"/>
-              <circle class="coverage-node coverage-node--external" cx="378" cy="-8" r="5"/>
-              <circle class="coverage-node coverage-node--external" cx="528" cy="12" r="5"/>
+              <path id="coverage-route-1" class="coverage-route" d="M360.6 268.0 Q363.0 270.1 367.3 273.7"/>
+              <path id="coverage-route-2" class="coverage-route" d="M360.6 268.0 Q298.1 219.9 261.6 150.0"/>
+              <path id="coverage-route-3" class="coverage-route" d="M360.6 268.0 L352.4 243.2 Q350.4 237.0 349.6 229.3 L347.2 206.2 Q346.3 198.6 347.7 184.9 L353.3 130.4"/>
+              <path id="coverage-route-4" class="coverage-route" d="M360.6 268.0 L335.2 295.4 Q328.8 302.2 324.7 310.3 L312.6 334.5 Q308.5 342.6 305.8 349.9 L297.7 371.7 Q295.0 379.0 290.5 383.3 L276.7 395.9 Q272.1 400.2 270.5 404.0 L265.6 415.5 Q264.0 419.4 265.3 422.5 L270.7 434.8"/>
+              <path id="coverage-route-5" class="coverage-route" d="M360.6 268.0 Q315.1 245.8 283.2 206.5"/>
+              <path id="coverage-route-6" class="coverage-route" d="M360.6 268.0 L352.4 243.2 Q350.4 237.0 349.6 229.3 L347.2 206.2 Q346.3 198.6 348.1 185.0 L355.3 130.7"/>
+              <path id="coverage-route-7" class="coverage-route" d="M360.6 268.0 Q340.5 243.5 332.5 212.8"/>
+              <path id="coverage-route-8" class="coverage-route" d="M360.6 268.0 L352.4 243.2 Q350.4 237.0 349.6 229.3 L347.2 206.2 Q346.3 198.6 348.0 189.0 L352.8 160.2 Q354.4 150.6 356.4 141.7 L364.2 106.1"/>
+              <path id="coverage-route-9" class="coverage-route" d="M360.6 268.0 Q292.3 178.0 268.1 67.7"/>
+              <path id="coverage-route-10" class="coverage-route" d="M360.6 268.0 Q311.5 295.9 281.7 306.5"/>
+              <path id="coverage-route-11" class="coverage-route" d="M360.6 268.0 Q292.8 230.5 247.0 168.1"/>
+              <path id="coverage-route-12" class="coverage-route" d="M360.6 268.0 Q286.7 266.8 220.2 234.8"/>
+              <path id="coverage-route-13" class="coverage-route" d="M360.6 268.0 L352.4 243.2 Q350.4 237.0 349.6 229.3 L347.2 206.2 Q346.3 198.6 348.0 189.0 L352.8 160.2 Q354.4 150.6 362.6 146.2 L395.0 128.8"/>
+              <path id="coverage-route-14" class="coverage-route" d="M360.6 268.0 Q278.7 323.9 230.8 351.2"/>
+              <path id="coverage-route-15" class="coverage-route" d="M360.6 268.0 L335.2 295.4 Q328.8 302.2 324.7 310.3 L312.6 334.5 Q308.5 342.6 305.8 349.9 L297.7 371.7 Q295.0 379.0 295.9 380.6 L299.2 386.9"/>
+              <path id="coverage-route-16" class="coverage-route" d="M360.6 268.0 Q292.8 183.9 266.6 79.2"/>
+              <path id="coverage-route-17" class="coverage-route" d="M360.6 268.0 Q286.0 253.4 224.5 208.9"/>
+              <path id="coverage-route-18" class="coverage-route" d="M360.6 268.0 Q304.5 267.1 254.1 242.8"/>
+              <path id="coverage-route-19" class="coverage-route" d="M360.6 268.0 L335.2 295.4 Q328.8 302.2 324.7 310.3 L312.6 334.5 Q308.5 342.6 305.8 349.9 L297.7 371.7 Q295.0 379.0 290.5 383.3 L276.7 395.9 Q272.1 400.2 270.5 404.0 L265.6 415.5 Q264.0 419.4 264.0 422.8 L264.0 433.2 Q264.0 436.6 258.6 445.9 L242.4 473.5 Q237.0 482.7 235.9 490.4 L232.7 513.4 Q231.6 521.1 228.1 531.5 L217.6 562.6 Q214.0 573.0 214.3 577.3 L215.2 594.5"/>
+              <path id="coverage-route-20" class="coverage-route" d="M360.6 268.0 Q339.0 242.9 330.0 211.2"/>
+              <path id="coverage-route-21" class="coverage-route" d="M360.6 268.0 Q306.9 211.1 282.1 136.9"/>
+              <path id="coverage-route-22" class="coverage-route" d="M360.6 268.0 L335.2 295.4 Q328.8 302.2 324.7 310.3 L312.6 334.5 Q308.5 342.6 305.8 349.9 L297.7 371.7 Q295.0 379.0 290.5 383.3 L276.7 395.9 Q272.1 400.2 270.5 404.0 L265.6 415.5 Q264.0 419.4 264.0 422.8 L264.0 433.2 Q264.0 436.6 258.6 445.9 L242.4 473.5 Q237.0 482.7 235.9 490.4 L232.7 513.4 Q231.6 521.1 228.1 531.5 L217.6 562.6 Q214.0 573.0 214.3 577.6 L215.1 591.4 Q215.4 596.0 214.9 598.3 L213.2 605.2 Q212.7 607.5 214.9 611.4 L221.3 622.9 Q223.5 626.7 224.3 632.5 L227.5 655.7"/>
+              <path id="coverage-route-23" class="coverage-route" d="M360.6 268.0 Q298.5 203.3 269.3 118.5"/>
+              <path id="coverage-international-1" class="coverage-route coverage-route--international" d="M268.1 67.7 Q256.0 29.2 261.3 -10.7"/>
+              <path id="coverage-international-2" class="coverage-route coverage-route--international" d="M364.2 106.1 Q363.9 73.1 377.4 43.0"/>
+              <path id="coverage-international-3" class="coverage-route coverage-route--international" d="M395.0 128.8 Q419.8 93.5 457.0 71.8"/>
             </g>
             <g class="coverage-hubs" aria-hidden="true">
-              <circle cx="250" cy="176" r="24" fill="url(#coverage-halo)"/>
-              <circle cx="304" cy="350" r="35" fill="url(#coverage-halo)"/>
-              <circle cx="232" cy="447" r="24" fill="url(#coverage-halo)"/>
-              <circle class="coverage-hub-ring" cx="304" cy="350" r="13" fill="none" stroke="#ed1825" stroke-width="1.4"/>
-              <circle class="coverage-hub-ring" cx="250" cy="176" r="10" fill="none" stroke="#ed1825" stroke-width="1.1"/>
-              <circle class="coverage-hub-ring" cx="232" cy="447" r="10" fill="none" stroke="#ed1825" stroke-width="1.1"/>
+              <circle cx="360.6" cy="268.0" r="25" fill="url(#coverage-halo)"/>
+              <circle class="coverage-hub-ring" cx="360.6" cy="268.0" r="11" fill="none" stroke="#ed1825" stroke-width="1.4"/>
+            </g>
+            <g class="coverage-nodes" aria-hidden="true">
+              <circle class="coverage-node" data-province="Buenos Aires" cx="367.3" cy="273.7" r="3.2"><title>Buenos Aires · La Plata</title></circle>
+              <circle class="coverage-node" data-province="Catamarca" cx="261.6" cy="150.0" r="3.2"><title>Catamarca · San Fernando del Valle de Catamarca</title></circle>
+              <path class="coverage-node-leader" d="M353.3 130.4 L347.3 126.4"/><circle class="coverage-node-location" cx="353.3" cy="130.4" r="1.2"/>
+              <circle class="coverage-node" data-province="Chaco" cx="347.3" cy="126.4" r="3.2"><title>Chaco · Resistencia</title></circle>
+              <circle class="coverage-node" data-province="Chubut" cx="270.7" cy="434.8" r="3.2"><title>Chubut · Rawson</title></circle>
+              <circle class="coverage-node" data-province="Córdoba" cx="283.2" cy="206.5" r="3.2"><title>Córdoba · Córdoba</title></circle>
+              <path class="coverage-node-leader" d="M355.3 130.7 L361.3 134.7"/><circle class="coverage-node-location" cx="355.3" cy="130.7" r="1.2"/>
+              <circle class="coverage-node" data-province="Corrientes" cx="361.3" cy="134.7" r="3.2"><title>Corrientes · Corrientes</title></circle>
+              <path class="coverage-node-leader" d="M332.5 212.8 L337.5 217.8"/><circle class="coverage-node-location" cx="332.5" cy="212.8" r="1.2"/>
+              <circle class="coverage-node" data-province="Entre Ríos" cx="337.5" cy="217.8" r="3.2"><title>Entre Ríos · Paraná</title></circle>
+              <circle class="coverage-node" data-province="Formosa" cx="364.2" cy="106.1" r="3.2"><title>Formosa · Formosa</title></circle>
+              <circle class="coverage-node" data-province="Jujuy" cx="268.1" cy="67.7" r="3.2"><title>Jujuy · San Salvador de Jujuy</title></circle>
+              <circle class="coverage-node" data-province="La Pampa" cx="281.7" cy="306.5" r="3.2"><title>La Pampa · Santa Rosa</title></circle>
+              <circle class="coverage-node" data-province="La Rioja" cx="247.0" cy="168.1" r="3.2"><title>La Rioja · La Rioja</title></circle>
+              <circle class="coverage-node" data-province="Mendoza" cx="220.2" cy="234.8" r="3.2"><title>Mendoza · Mendoza</title></circle>
+              <circle class="coverage-node" data-province="Misiones" cx="395.0" cy="128.8" r="3.2"><title>Misiones · Posadas</title></circle>
+              <circle class="coverage-node" data-province="Neuquén" cx="230.8" cy="351.2" r="3.2"><title>Neuquén · Neuquén</title></circle>
+              <circle class="coverage-node" data-province="Río Negro" cx="299.2" cy="386.9" r="3.2"><title>Río Negro · Viedma</title></circle>
+              <circle class="coverage-node" data-province="Salta" cx="266.6" cy="79.2" r="3.2"><title>Salta · Salta</title></circle>
+              <circle class="coverage-node" data-province="San Juan" cx="224.5" cy="208.9" r="3.2"><title>San Juan · San Juan</title></circle>
+              <circle class="coverage-node" data-province="San Luis" cx="254.1" cy="242.8" r="3.2"><title>San Luis · San Luis</title></circle>
+              <circle class="coverage-node" data-province="Santa Cruz" cx="215.2" cy="594.5" r="3.2"><title>Santa Cruz · Río Gallegos</title></circle>
+              <path class="coverage-node-leader" d="M330.0 211.2 L325.0 206.2"/><circle class="coverage-node-location" cx="330.0" cy="211.2" r="1.2"/>
+              <circle class="coverage-node" data-province="Santa Fe" cx="325.0" cy="206.2" r="3.2"><title>Santa Fe · Santa Fe</title></circle>
+              <circle class="coverage-node" data-province="Santiago del Estero" cx="282.1" cy="136.9" r="3.2"><title>Santiago del Estero · Santiago del Estero</title></circle>
+              <circle class="coverage-node" data-province="Tierra del Fuego" cx="227.5" cy="655.7" r="3.2"><title>Tierra del Fuego · Ushuaia</title></circle>
+              <circle class="coverage-node" data-province="Tucumán" cx="269.3" cy="118.5" r="3.2"><title>Tucumán · San Miguel de Tucumán</title></circle>
+              <circle class="coverage-node coverage-node--external" cx="261.3" cy="-10.7" r="4"/>
+              <circle class="coverage-node coverage-node--external" cx="377.4" cy="43.0" r="4"/>
+              <circle class="coverage-node coverage-node--external" cx="457.0" cy="71.8" r="4"/>
+              <circle class="coverage-node coverage-node--hub" cx="360.6" cy="268.0" r="5"><title>Ciudad Autónoma de Buenos Aires</title></circle>
             </g>
             <g class="coverage-packets" aria-hidden="true">
-              <circle class="coverage-packet" r="4"><animateMotion begin="indefinite" dur="3s" repeatCount="indefinite" path="M228 74 Q244 118 250 176 T274 260 Q282 308 304 350 Q258 390 232 447 T207 531 Q193 580 208 620 Q218 641 240 655"/></circle>
-              <circle class="coverage-packet" r="3.6"><animateMotion begin="indefinite" dur="2.8s" repeatCount="indefinite" path="M250 176 Q313 184 365 168 Q389 146 424 111"/></circle>
-              <circle class="coverage-packet" r="4"><animateMotion begin="indefinite" dur="2.6s" repeatCount="indefinite" path="M424 111 Q476 55 528 12"/></circle>
-              <circle class="coverage-packet" r="3.5"><animateMotion begin="indefinite" dur="2.4s" repeatCount="indefinite" path="M309 126 Q337 64 378 -8"/></circle>
-              <circle class="coverage-packet" r="3.5"><animateMotion begin="indefinite" dur="2.7s" repeatCount="indefinite" path="M228 74 Q238 26 272 -22"/></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="2.80s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-1"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="5.17s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-2"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="4.93s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-3"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="5.93s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-4"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="4.25s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-5"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="4.93s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-6"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="3.63s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-7"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="5.36s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-8"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="6.28s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-9"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="4.06s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-10"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="5.12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-11"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="5.00s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-12"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="5.37s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-13"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="5.17s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-14"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="4.93s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-15"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="6.11s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-16"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="5.07s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-17"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="4.42s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-18"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="8.74s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-19"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="3.67s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-20"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="5.15s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-21"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="8.80s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-22"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.2"><animateMotion begin="indefinite" dur="5.52s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-route-23"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.5"><animateMotion begin="indefinite" dur="3.91s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-international-1"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.5"><animateMotion begin="indefinite" dur="3.67s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-international-2"/></animateMotion></circle>
+              <circle class="coverage-packet" r="2.5"><animateMotion begin="indefinite" dur="4.00s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;.5;1"><mpath href="#coverage-international-3"/></animateMotion></circle>
             </g>
+            <text class="coverage-hub-label" x="372.6" y="262.0">CABA</text>
             <g class="coverage-label" transform="translate(412 150)">
               <path d="M0 0H160" stroke="#ed1825" stroke-width="2"/>
               <text y="20">ALCANCE</text>
               <text y="38">INTERNACIONAL</text>
             </g>
           </svg>
-          <figcaption>Red de cobertura ilustrativa</figcaption>
+          <figcaption>Red de cobertura ilustrativa · <a href="https://datos.gob.ar/dataset/jgm-servicio-normalizacion-direcciones-unidades-territoriales-argentina" target="_blank" rel="noreferrer">Georef / IGN</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></figcaption>
         </figure>
       </div>
     </section>
@@ -172,11 +214,11 @@
     <section class="contact" id="contacto" aria-labelledby="contact-title"><img src="assets/cierre.webp" alt="Camión Don Miguel junto a una ruta nacional" loading="lazy"><div class="contact-overlay"></div><div class="wrap contact-content"><p class="section-kicker section-kicker--light"><span></span>Hablemos</p><h2 id="contact-title">¿Qué necesitás transportar?</h2><p>Contanos sobre tu próxima operación y nuestro equipo preparará una propuesta a medida.</p><button class="button button--primary js-open-quote" type="button">Solicitar presupuesto</button><a href="tel:+541152506296">11 5250 6296</a></div></section>
   </main>
 
-  <footer class="site-footer"><div class="wrap footer-grid"><div class="footer-brand"><img src="assets/logo-don-miguel-white.png" alt="Don Miguel"><p>Transportes Industriales S.A.</p></div><div><h2>Contacto</h2><a href="tel:+541152506296">11 5250 6296</a><a href="mailto:adm@transindonmiguel.com.ar">adm@transindonmiguel.com.ar</a></div><div><h2>Ubicación</h2><p>Buenos Aires, Argentina</p></div></div><div class="wrap footer-bottom"><p>© 2026 Don Miguel. Todos los derechos reservados.</p><p>Mapa: <a href="https://commons.wikimedia.org/wiki/File:Argentina_Blank_Map.svg" target="_blank" rel="noreferrer">Hogweard / Wikimedia Commons, CC BY-SA 3.0</a>.</p><a href="https://www.ideamos.com.ar" target="_blank" rel="noreferrer">Diseño y desarrollo por Estudio Ideamos</a></div></footer>
+  <footer class="site-footer"><div class="wrap footer-grid"><div class="footer-brand"><img src="assets/logo-don-miguel-white.png" alt="Don Miguel"><p>Transportes Industriales S.A.</p></div><div><h2>Contacto</h2><a href="tel:+541152506296">11 5250 6296</a><a href="mailto:adm@transindonmiguel.com.ar">adm@transindonmiguel.com.ar</a></div><div><h2>Ubicación</h2><p>Buenos Aires, Argentina</p></div></div><div class="wrap footer-bottom"><p>© 2026 Don Miguel. Todos los derechos reservados.</p><a href="https://www.ideamos.com.ar" target="_blank" rel="noreferrer">Diseño y desarrollo por Estudio Ideamos</a></div></footer>
 
   <a class="whatsapp-float" href="https://wa.me/5491152506296?text=Hola%20Don%20Miguel%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noreferrer" aria-label="Escribir a Don Miguel por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3A12.8 12.8 0 0 0 5.2 22.6L3.5 29l6.56-1.72A12.8 12.8 0 1 0 16.04 3Zm0 2.55a10.23 10.23 0 1 1-5.2 19.04l-.46-.28-3.9 1.02 1.04-3.78-.3-.48A10.23 10.23 0 0 1 16.04 5.55Zm-3.08 4.97c-.2 0-.52.08-.8.4-.27.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.35 5.2 4.55 2.58 1 3.1.8 3.65.75.56-.05 1.8-.73 2.06-1.44.25-.7.25-1.32.18-1.44-.08-.13-.28-.2-.58-.35-.3-.15-1.8-.9-2.08-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.96 1.18-.17.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.6.14-.13.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.67-1.63-.93-2.23-.24-.58-.49-.5-.68-.51Z"/></svg><span>WhatsApp</span></a>
 
   <dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-title"><button class="dialog-close" type="button" aria-label="Cerrar formulario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="dialog-intro"><p>Contacto comercial</p><h2 id="quote-title">Solicitá una cotización</h2><p>Completá los datos de la carga. Al enviar, abriremos WhatsApp con la consulta preparada para que puedas revisarla.</p></div><form id="quote-form"><div class="field-row"><label>Nombre y apellido<input name="nombre" autocomplete="name" required></label><label>Empresa<input name="empresa" autocomplete="organization" required></label></div><div class="field-row"><label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required></label><label>Correo electrónico<input name="email" type="email" autocomplete="email" required></label></div><div class="field-row"><label>Origen<input name="origen" required></label><label>Destino<input name="destino" required></label></div><label>Detalle de la carga<textarea name="carga" rows="4" required></textarea></label><p class="form-status" id="form-status" aria-live="polite"></p><button class="button button--primary" type="submit">Enviar por WhatsApp</button></form></dialog>
-  <script src="script.js?v=coverage-9"></script>
+  <script src="script.js?v=coverage-12"></script>
 </body>
 </html>

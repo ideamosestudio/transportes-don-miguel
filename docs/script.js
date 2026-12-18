@@ -105,10 +105,10 @@ if (coverageVisual && !reduceMotion) {
   const packets = coverageVisual.querySelectorAll('animateMotion');
 
   routes.forEach((route, index) => {
-    route.style.animationDelay = `${440 + index * 80}ms`;
+    route.style.animationDelay = `${250 + index * 30}ms`;
   });
   nodes.forEach((node, index) => {
-    node.style.animationDelay = `${600 + index * 50}ms`;
+    node.style.animationDelay = `${350 + index * 30}ms`;
   });
 
   const coverageObserver = new IntersectionObserver((entries) => {
@@ -119,15 +119,15 @@ if (coverageVisual && !reduceMotion) {
         return;
       }
       coverageMap.unpauseAnimations();
-      if (entry.intersectionRatio < .5 || coverageVisual.classList.contains('is-active')) return;
+      if (entry.intersectionRatio < .25 || coverageVisual.classList.contains('is-active')) return;
       coverageVisual.classList.add('is-active');
       packets.forEach((packet, index) => {
-        packet.parentElement.style.animationDelay = `${1.2 + index * .3}s`;
-        packet.parentElement.style.animationDuration = packet.getAttribute('dur');
-        packet.beginElementAt(1.2 + index * .3);
+        const delay = .7 + (index % 9) * .18;
+        packet.parentElement.style.animationDelay = `${delay}s`;
+        packet.beginElementAt(delay);
       });
     });
-  }, { threshold: [0, .5] });
+  }, { threshold: [0, .25] });
   coverageObserver.observe(coverageVisual);
 
   const ambientObserver = new IntersectionObserver(([entry]) => {
