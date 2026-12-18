@@ -535,11 +535,23 @@
   }
 }
 
+@media (min-width: 821px) {
+  .hero {
+    padding-top: 96px;
+    padding-bottom: 20px;
+  }
+}
+
 /* At desktop sizes, preserve the composition of the original 90% view.
    Compensate viewport-relative sizes so the full-width imagery and fluid titles
    retain their proportions while fixed type, spacing and controls shrink by 10%. */
 @media (min-width: 1181px) {
   html { zoom: .9; }
+
+  .hero {
+    padding-top: calc(86px + 10px / .9);
+    padding-bottom: calc(20px / .9);
+  }
 
   .main-nav { gap: clamp(24px, 3.3333vw, 52px); }
 
