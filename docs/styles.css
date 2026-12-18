@@ -67,6 +67,45 @@
 
 .hero-benefits {
   position: relative;
+  background: transparent;
+  border-top: 0;
+}
+
+.hero-bg {
+  inset: auto 0 12px auto;
+  width: 64%;
+  height: auto;
+  max-height: calc(100% - 86px);
+  object-fit: contain;
+  object-position: right bottom;
+  mask-image: linear-gradient(to right, transparent, #000 18%),
+              linear-gradient(to bottom, transparent, #000 13%, #000 95%, transparent);
+  mask-composite: intersect;
+}
+
+.hero-overlay {
+  background: linear-gradient(0deg, rgba(2, 14, 27, .84) 0%, rgba(2, 14, 27, .42) 13%, transparent 36%),
+              linear-gradient(90deg, transparent 42%, rgba(2, 14, 27, .06) 100%);
+}
+
+.hero-curve {
+  bottom: -102px;
+  z-index: 1;
+}
+
+.benefit-temperature {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .12em;
+}
+
+.benefit-degree {
+  font-family: var(--gotham);
+  font-style: normal;
+  font-weight: 400;
+  font-size: .58em;
+  line-height: 1.1;
 }
 
 .benefit-icon,
@@ -108,9 +147,20 @@
 }
 
 @media (max-width: 820px) {
+  .hero-bg {
+    inset: 70px 0 auto auto;
+    width: 100%;
+    max-height: none;
+    mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  }
+
+  .hero-overlay {
+    background: linear-gradient(to bottom, transparent 10%, rgba(2, 14, 27, .22) 35%, transparent 60%);
+  }
+
   .hero-content {
     min-height: 545px;
-    padding-block: 48px 52px;
+    padding-block: clamp(190px, 51vw, 390px) 40px;
   }
 
   .hero h1 {
