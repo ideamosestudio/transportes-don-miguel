@@ -99,6 +99,7 @@ document.querySelectorAll('[data-count]').forEach((element) => countObserver.obs
 const coverageVisual = document.querySelector('.coverage-visual');
 if (coverageVisual && !reduceMotion) {
   const coverageSection = coverageVisual.closest('.coverage');
+  const coverageMap = coverageVisual.querySelector('.coverage-map');
   const routes = coverageVisual.querySelectorAll('.coverage-route');
   const nodes = coverageVisual.querySelectorAll('.coverage-node');
   const packets = coverageVisual.querySelectorAll('animateMotion');
@@ -112,14 +113,17 @@ if (coverageVisual && !reduceMotion) {
 
   const coverageObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
+      coverageVisual.classList.toggle('is-in-view', entry.isIntersecting);
       if (!entry.isIntersecting) {
-        coverageVisual.classList.remove('is-active');
+        coverageMap.pauseAnimations();
         return;
       }
+      coverageMap.unpauseAnimations();
       if (entry.intersectionRatio < .5 || coverageVisual.classList.contains('is-active')) return;
       coverageVisual.classList.add('is-active');
       packets.forEach((packet, index) => {
         packet.parentElement.style.animationDelay = `${1.2 + index * .3}s`;
+        packet.parentElement.style.animationDuration = packet.getAttribute('dur');
         packet.beginElementAt(1.2 + index * .3);
       });
     });
@@ -130,4 +134,17 @@ if (coverageVisual && !reduceMotion) {
     coverageSection.classList.toggle('is-in-view', entry.isIntersecting);
   });
   ambientObserver.observe(coverageSection);
+
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    coverageSection.addEventListener('pointermove', (event) => {
+      const bounds = coverageSection.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      coverageMap.style.transform = `translate3d(${x * 22}px, ${y * 16}px, 0) rotateX(${-y * 20}deg) rotateY(${x * 26}deg)`;
+    });
+
+    coverageSection.addEventListener('pointerleave', () => {
+      coverageMap.style.transform = '';
+    });
+  }
 }
