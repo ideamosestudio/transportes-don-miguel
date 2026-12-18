@@ -834,7 +834,16 @@
 }
 
 @media (min-width: 821px) {
-  .fleet-content { padding-bottom: clamp(54px, 4vw, 68px); }
+  .fleet-content { padding-bottom: calc(clamp(54px, 4vw, 68px) + var(--fleet-bottom-spacing)); }
+}
+
+.fleet {
+  --fleet-bottom-spacing: 20px;
+  min-height: calc(760px + var(--fleet-bottom-spacing));
+}
+
+@media (min-width: 1181px) {
+  .fleet { --fleet-bottom-spacing: calc(20px / .9); }
 }
 
 .fleet-content li {
@@ -889,7 +898,8 @@
 }
 
 @media (max-width: 820px) {
+  .fleet { min-height: calc(720px + var(--fleet-bottom-spacing)); }
   .fleet-content li { gap: 12px; font-size: 13px; min-height: 56px; }
-  .fleet-content { padding-block: 72px; }
+  .fleet-content { padding-block: 72px calc(72px + var(--fleet-bottom-spacing)); }
   .fleet-overlay { background: linear-gradient(90deg, rgba(3,18,32,.88), rgba(3,18,32,.58)); }
 }
