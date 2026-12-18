@@ -81,7 +81,7 @@ const countObserver = new IntersectionObserver((entries, observer) => {
     if (reduceMotion) {
       entry.target.textContent = target;
     } else {
-      const duration = 900;
+      const duration = Number(entry.target.dataset.countDuration) || 900;
       const start = performance.now();
       const tick = (now) => {
         const progress = Math.min((now - start) / duration, 1);
@@ -95,3 +95,33 @@ const countObserver = new IntersectionObserver((entries, observer) => {
   });
 }, { threshold: .7 });
 document.querySelectorAll('[data-count]').forEach((element) => countObserver.observe(element));
+
+const coverageVisual = document.querySelector('.coverage-visual');
+if (coverageVisual && !reduceMotion) {
+  const routes = coverageVisual.querySelectorAll('.coverage-route');
+  const nodes = coverageVisual.querySelectorAll('.coverage-node');
+  const packets = coverageVisual.querySelectorAll('animateMotion');
+
+  routes.forEach((route, index) => {
+    route.style.animationDelay = `${440 + index * 80}ms`;
+  });
+  nodes.forEach((node, index) => {
+    node.style.animationDelay = `${600 + index * 50}ms`;
+  });
+
+  const coverageObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) {
+        coverageVisual.classList.remove('is-active');
+        return;
+      }
+      if (entry.intersectionRatio < .5 || coverageVisual.classList.contains('is-active')) return;
+      coverageVisual.classList.add('is-active');
+      packets.forEach((packet, index) => {
+        packet.parentElement.style.animationDelay = `${1.2 + index * .3}s`;
+        packet.beginElementAt(1.2 + index * .3);
+      });
+    });
+  }, { threshold: [0, .5] });
+  coverageObserver.observe(coverageVisual);
+}
