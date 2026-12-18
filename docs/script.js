@@ -11,6 +11,22 @@ const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
 
+if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.button').forEach((button) => {
+    button.addEventListener('pointermove', (event) => {
+      const rect = button.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width * 100;
+      const y = (event.clientY - rect.top) / rect.height * 100;
+      button.style.setProperty('--specular-x', `${x}%`);
+      button.style.setProperty('--specular-y', `${y}%`);
+    });
+    button.addEventListener('pointerleave', () => {
+      button.style.removeProperty('--specular-x');
+      button.style.removeProperty('--specular-y');
+    });
+  });
+}
+
 function openDialog(event) {
   returnFocus = event.currentTarget;
   status.textContent = '';
