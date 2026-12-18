@@ -39,6 +39,39 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 updateActiveNavigation();
 
+const photoMotion = window.matchMedia('(min-width: 821px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+if (photoMotion.matches) {
+  document.querySelectorAll('.hero-bg, .fleet-bg, .contact > img').forEach((photo) => {
+    const section = photo.closest('section');
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    section.addEventListener('pointermove', (event) => {
+      if (!photoMotion.matches || event.pointerType === 'touch') return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (frame) return;
+
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const bounds = section.getBoundingClientRect();
+        const x = (pointerX - bounds.left) / bounds.width - .5;
+        const y = (pointerY - bounds.top) / bounds.height - .5;
+        photo.style.transform = `translate3d(${x * 12}px, ${y * 8}px, 0) scale(1.018)`;
+      });
+    });
+
+    const resetPhoto = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      photo.style.removeProperty('transform');
+    };
+    section.addEventListener('pointerleave', resetPhoto);
+    photoMotion.addEventListener('change', resetPhoto);
+  });
+}
+
 if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.querySelectorAll('.button').forEach((button) => {
     button.addEventListener('pointermove', (event) => {
