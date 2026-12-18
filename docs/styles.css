@@ -903,3 +903,19 @@
   .fleet-content { padding-block: 72px calc(72px + var(--fleet-bottom-spacing)); }
   .fleet-overlay { background: linear-gradient(90deg, rgba(3,18,32,.88), rgba(3,18,32,.58)); }
 }
+
+.about-photo, .about-photo img {
+  min-height: 0;
+  height: auto;
+}
+
+.contact { aspect-ratio: 1920 / 804; }
+.contact-overlay {
+  background: linear-gradient(90deg, rgba(3,18,32,.42), rgba(3,18,32,.14) 52%, transparent 78%);
+}
+
+@media (max-width: 820px) {
+  .contact { aspect-ratio: auto; }
+  .contact > img { object-position: 75% center; }
+  .contact-overlay { background: linear-gradient(90deg, rgba(3,18,32,.88), rgba(3,18,32,.58)); }
+}
