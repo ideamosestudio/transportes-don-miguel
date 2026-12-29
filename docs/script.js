@@ -24,7 +24,7 @@ function updateActiveNavigation() {
     if (section.getBoundingClientRect().top > readingLine) break;
     currentSection = section;
   }
-  const selectedLink = navLinks.find((link) => link.hash === `#${currentSection.id}`) || navLinks[0];
+  const selectedLink = navLinks.find((link) => link.dataset.section === currentSection.id) || navLinks[0];
   if (activeNavLink !== selectedLink) {
     activeNavLink.classList.remove('is-active');
     activeNavLink.removeAttribute('aria-current');
@@ -34,10 +34,12 @@ function updateActiveNavigation() {
   }
 }
 
-window.addEventListener('scroll', () => {
-  if (!navFrame) navFrame = requestAnimationFrame(updateActiveNavigation);
-}, { passive: true });
-updateActiveNavigation();
+if (navLinks[0].dataset.section) {
+  window.addEventListener('scroll', () => {
+    if (!navFrame) navFrame = requestAnimationFrame(updateActiveNavigation);
+  }, { passive: true });
+  updateActiveNavigation();
+}
 
 const photoMotion = window.matchMedia('(min-width: 821px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 if (photoMotion.matches) {
