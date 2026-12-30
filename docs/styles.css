@@ -932,31 +932,31 @@
   .contact-overlay { background: linear-gradient(90deg, rgba(3,18,32,.88), rgba(3,18,32,.58)); }
 }
 
-/* Portada de inicio: un mismo eje para marca, contenido e indicadores. */
+/* Portadas: un mismo eje para marca, contenido e indicadores. */
 @media (min-width: 1181px) {
-  .home {
+  :root {
     --hero-inset: clamp(28px, 50% - 735px, 4%);
   }
 
-  .home .brand {
+  .brand {
     position: absolute;
     left: var(--hero-inset);
   }
 
-  .home .main-nav { grid-column: 2; }
+  .main-nav { grid-column: 2; }
 
-  .home .hero-content,
-  .home .benefits-grid {
+  .hero-content,
+  .benefits-grid {
     margin-left: var(--hero-inset);
   }
 
-  .home .benefits-grid {
+  .benefits-grid {
     width: auto;
     margin-right: 160px;
     grid-template-columns: .8fr repeat(4, 1fr);
   }
 
-  .home .benefit:first-child {
+  .benefit:first-child {
     padding-left: 0;
     justify-content: flex-start;
   }
