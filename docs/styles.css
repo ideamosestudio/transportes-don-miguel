@@ -932,18 +932,25 @@
   .contact-overlay { background: linear-gradient(90deg, rgba(3,18,32,.88), rgba(3,18,32,.58)); }
 }
 
+@media (min-width: 821px) {
+  .nav-wrap { grid-template-columns: 1fr auto 1fr; }
+  .nav-cta { justify-self: end; }
+}
+
+@media (min-width: 821px) and (max-width: 860px) {
+  .nav-cta { padding-inline: 10px; }
+}
+
 /* Portadas: un mismo eje para marca, contenido e indicadores. */
 @media (min-width: 1181px) {
   :root {
     --hero-inset: clamp(28px, 50% - 735px, 4%);
   }
 
-  .brand {
-    position: absolute;
-    left: var(--hero-inset);
+  .nav-wrap {
+    width: auto;
+    margin-inline: var(--hero-inset);
   }
-
-  .main-nav { grid-column: 2; }
 
   .hero-content,
   .benefits-grid {
